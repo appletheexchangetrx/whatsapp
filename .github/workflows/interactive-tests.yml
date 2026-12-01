@@ -6,6 +6,7 @@ on:
     paths:
       - "supabase/functions/whatsapp-messages/**"
       - "supabase/functions/whatsapp-webhook/**"
+      - "supabase/functions/whatsapp-templates/**"
       - "supabase/functions/deno-tests/**"
       - ".github/workflows/interactive-tests.yml"
   push:
