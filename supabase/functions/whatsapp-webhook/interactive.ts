@@ -1,4 +1,4 @@
-export function normalizeInboundMessage(message) {
+export function normalizeInboundMessage(message: any): any {
   const m = message || {};
   const out = { kind: m.type || "unknown", interactive_type: null, response_id: null, response_title: null, text_body: m.text?.body || null, flow_response_json: null, reaction: null, order: null, context_wamid: m.context?.id || null };
   if (m.type === "interactive") {
