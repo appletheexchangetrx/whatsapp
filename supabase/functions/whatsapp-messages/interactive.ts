@@ -1,8 +1,8 @@
-export function validateInteractivePayload(payload) {
-  const errors = [];
-  const add = (path, message) => errors.push({ path, message });
-  const isObj = v => v !== null && typeof v === "object" && !Array.isArray(v);
-  const text = (v, max, path, required = true) => {
+export function validateInteractivePayload(payload: any) {
+  const errors: { path: string; message: string }[] = [];
+  const add = (path: string, message: string) => errors.push({ path, message });
+  const isObj = (v: any): v is Record<string, any> => v !== null && typeof v === "object" && !Array.isArray(v);
+  const text = (v: any, max: number, path: string, required = true) => {
     if (required && (typeof v !== "string" || !v.trim())) add(path, "must be a non-empty string");
     else if (v != null && (typeof v !== "string" || v.length > max)) add(path, `must be a string no longer than ${max} characters`);
   };
@@ -49,7 +49,7 @@ export function validateInteractivePayload(payload) {
     case "button": {
       text(i.body?.text, 1024, "interactive.body.text");
       if (!Array.isArray(action.buttons) || action.buttons.length < 1 || action.buttons.length > 3) add("interactive.action.buttons", "must contain 1 to 3 reply buttons");
-      else action.buttons.forEach((b, n) => {
+      else action.buttons.forEach((b: any, n: number) => {
         if (b?.type !== "reply") add(`interactive.action.buttons[${n}].type`, "must be reply");
         text(b?.reply?.id, 256, `interactive.action.buttons[${n}].reply.id`);
         text(b?.reply?.title, 20, `interactive.action.buttons[${n}].reply.title`);
@@ -62,10 +62,10 @@ export function validateInteractivePayload(payload) {
       if (!Array.isArray(action.sections) || action.sections.length < 1 || action.sections.length > 10) add("interactive.action.sections", "must contain 1 to 10 sections");
       else {
         let total = 0;
-        action.sections.forEach((s, n) => {
+        action.sections.forEach((s: any, n: number) => {
           text(s?.title, 24, `interactive.action.sections[${n}].title`);
           if (!Array.isArray(s?.rows) || !s.rows.length) add(`interactive.action.sections[${n}].rows`, "must contain at least one row");
-          else s.rows.forEach((r, k) => {
+          else s.rows.forEach((r: any, k: number) => {
             total++;
             text(r?.id, 200, `interactive.action.sections[${n}].rows[${k}].id`);
             text(r?.title, 24, `interactive.action.sections[${n}].rows[${k}].title`);
@@ -98,7 +98,7 @@ export function validateInteractivePayload(payload) {
         action.sections.forEach((s, n) => {
           text(s?.title, 24, `interactive.action.sections[${n}].title`);
           if (!Array.isArray(s?.product_items) || !s.product_items.length) add(`interactive.action.sections[${n}].product_items`, "must contain at least one product");
-          else s.product_items.forEach((p, k) => { total++; text(p?.product_retailer_id, 128, `interactive.action.sections[${n}].product_items[${k}].product_retailer_id`); });
+          else s.product_items.forEach((p: any, k: number) => { total++; text(p?.product_retailer_id, 128, `interactive.action.sections[${n}].product_items[${k}].product_retailer_id`); });
         });
         if (total > 30) add("interactive.action.sections", "must contain no more than 30 products");
       }
@@ -127,9 +127,9 @@ export function validateInteractivePayload(payload) {
   return errors;
 }
 
-export function normalizeInboundMessage(message) {
+export function normalizeInboundMessage(message: any): any {
   const m = message || {};
-  const normalized = { kind: m.type || "unknown", interactive_type: null, response_id: null, response_title: null, text_body: m.text?.body || null, flow_response_json: null, reaction: null, order: null, context_wamid: m.context?.id || null };
+  const normalized: any = { kind: m.type || "unknown", interactive_type: null, response_id: null, response_title: null, text_body: m.text?.body || null, flow_response_json: null, reaction: null, order: null, context_wamid: m.context?.id || null };
   if (m.type === "interactive") {
     const i = m.interactive || {};
     normalized.interactive_type = i.type || "unknown";
