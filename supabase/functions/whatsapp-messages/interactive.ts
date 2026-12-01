@@ -17,10 +17,24 @@ export function validateInteractivePayload(payload) {
         if (!isObj(t.language) || !t.language.code) add("template.language.code", "is required");
         if (t.components != null && !Array.isArray(t.components)) add("template.components", "must be an array");
         for (const [i, c] of (t.components || []).entries()) {
-          if (String(c.type || "").toLowerCase() === "button" && c.sub_type === "flow") {
+          const base = "template.components[" + i + "]";
+          if (!isObj(c)) { add(base, "must be an object"); continue; }
+          if (c.type === "header" || c.type === "body") {
+            if (c.parameters != null && !Array.isArray(c.parameters)) add(base + ".parameters", "must be an array");
+            for (const [n, p] of (c.parameters || []).entries()) {
+              const allowed = c.type === "body" ? ["text", "currency", "date_time"] : ["text", "image", "video", "document", "location"];
+              if (!allowed.includes(p?.type)) add(base + ".parameters[" + n + "].type", "unsupported template parameter type");
+              if (p?.type === "text") text(p.text, 1024, base + ".parameters[" + n + "].text");
+              if (["image", "video", "document"].includes(p?.type) && !p[p.type]?.id && !p[p.type]?.link) add(base + ".parameters[" + n + "]." + p.type, "must include media id or link");
+            }
+          } else if (c.type === "button") {
             const p = c.parameters?.[0];
-            if (p && p.type !== "action") add(`template.components[${i}].parameters[0].type`, "must be action for Flow buttons");
-          }
+            if (!Array.isArray(c.parameters) || !c.parameters.length) add(base + ".parameters", "button component requires parameters");
+            if (c.sub_type === "quick_reply" && (p?.type !== "payload" || typeof p.payload !== "string" || !p.payload)) add(base + ".parameters[0]", "quick_reply requires a payload parameter");
+            if (c.sub_type === "flow" && p && p.type !== "action") add(base + ".parameters[0].type", "must be action for Flow buttons");
+            if (c.sub_type === "url" && p?.type !== "text") add(base + ".parameters[0].type", "must be text for URL buttons");
+            if (c.sub_type === "catalog" && p?.type !== "action") add(base + ".parameters[0].type", "must be action for catalog buttons");
+          } else add(base + ".type", "must be header, body, or button");
         }
       }
       return errors;
@@ -63,6 +77,7 @@ export function validateInteractivePayload(payload) {
       break;
     }
     case "cta_url": {
+      text(i.body?.text, 1024, "interactive.body.text");
       if (action.name !== "cta_url") add("interactive.action.name", "must be cta_url");
       text(action.parameters?.display_text, 20, "interactive.action.parameters.display_text");
       const url = action.parameters?.url;
@@ -75,6 +90,7 @@ export function validateInteractivePayload(payload) {
       text(action.product_retailer_id, 128, "interactive.action.product_retailer_id");
       break;
     case "product_list": {
+      text(i.body?.text, 1024, "interactive.body.text");
       text(action.catalog_id, 128, "interactive.action.catalog_id");
       if (!Array.isArray(action.sections) || !action.sections.length) add("interactive.action.sections", "must contain at least one section");
       else {
@@ -89,6 +105,7 @@ export function validateInteractivePayload(payload) {
       break;
     }
     case "catalog_message":
+      text(i.body?.text, 1024, "interactive.body.text");
       if (action.name !== "catalog_message") add("interactive.action.name", "must be catalog_message");
       text(action.parameters?.thumbnail_product_retailer_id, 128, "interactive.action.parameters.thumbnail_product_retailer_id");
       break;
