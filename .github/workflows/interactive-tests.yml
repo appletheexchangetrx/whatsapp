@@ -6,14 +6,14 @@ on:
     paths:
       - "supabase/functions/whatsapp-messages/**"
       - "supabase/functions/whatsapp-webhook/**"
-      - "supabase/functions/tests/**"
+      - "supabase/functions/deno-tests/**"
       - ".github/workflows/interactive-tests.yml"
   push:
     branches: [main]
     paths:
       - "supabase/functions/whatsapp-messages/**"
       - "supabase/functions/whatsapp-webhook/**"
-      - "supabase/functions/tests/**"
+      - "supabase/functions/deno-tests/**"
 
 permissions:
   contents: read
@@ -27,4 +27,4 @@ jobs:
         with:
           deno-version: v2.x
       - name: Run interactive validation and webhook parser tests
-        run: deno test --allow-env supabase/functions/tests/interactive-test.ts supabase/functions/tests/flow-template-test.ts
+        run: deno test --allow-env supabase/functions/deno-tests/interactive-test.ts supabase/functions/deno-tests/flow-template-test.ts
