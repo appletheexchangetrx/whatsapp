@@ -1,4 +1,5 @@
-import { validateInteractivePayload, normalizeInboundMessage } from "../whatsapp-messages/interactive.ts";
+import { validateInteractivePayload } from "../whatsapp-messages/interactive.ts";
+import { normalizeInboundMessage as normalizeInboundWebhookMessage } from "../whatsapp-webhook/interactive.ts";
 function assert(condition: boolean, message: string) { if (!condition) throw new Error(message); }
 function assertEquals(actual: any, expected: any, message: string) { if (JSON.stringify(actual)!==JSON.stringify(expected)) throw new Error(message+": "+JSON.stringify(actual)); }
 Deno.test("validates reply buttons",()=>{assertEquals(validateInteractivePayload({to:"628123456789",type:"interactive",interactive:{type:"button",body:{text:"Choose"},action:{buttons:[{type:"reply",reply:{id:"yes",title:"Yes"}}]}}}),[],"valid buttons");});
@@ -16,3 +17,5 @@ Deno.test("preserves reaction and order payloads",()=>{const r=normalizeInboundM
 
 Deno.test("validates template quick reply buttons",()=>{const e=validateInteractivePayload({to:"628123456789",type:"template",template:{name:"hello",language:{code:"en_US"},components:[{type:"button",sub_type:"quick_reply",index:"0",parameters:[{type:"payload",payload:"confirm"}]}]}});assertEquals(e,[],"valid quick reply template");});
 Deno.test("rejects malformed template quick reply button",()=>{const e=validateInteractivePayload({to:"628123456789",type:"template",template:{name:"hello",language:{code:"en_US"},components:[{type:"button",sub_type:"quick_reply",parameters:[{type:"text",text:"wrong"}]}]}});assert(e.some(x=>x.message.includes("quick_reply requires a payload")),"must reject malformed quick reply");});
+
+Deno.test("tests the deployed webhook parser for button and Flow responses",()=>{const b=normalizeInboundWebhookMessage({type:"interactive",interactive:{type:"button_reply",button_reply:{id:"pay_now",title:"Pay now"}}});const f=normalizeInboundWebhookMessage({type:"interactive",interactive:{type:"nfm_reply",nfm_reply:{name:"checkout",response_json:"{\"cart_id\":\"C1\"}"}}});assertEquals([b.response_id,b.response_title],["pay_now","Pay now"],"webhook button reply");assertEquals(f.flow_response_json,{cart_id:"C1"},"webhook Flow response");});
