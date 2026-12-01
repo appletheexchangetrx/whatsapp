@@ -156,3 +156,9 @@ export function normalizeInboundMessage(message: any): any {
   if (m.type === "order") normalized.order = m.order || null;
   return normalized;
 }
+
+export function isWithinCustomerServiceWindow(expiresAt: string | number | null | undefined, now = Date.now()): boolean {
+  if (expiresAt == null) return false;
+  const expiry = typeof expiresAt === "number" ? expiresAt : Date.parse(expiresAt);
+  return Number.isFinite(expiry) && expiry > now;
+}
