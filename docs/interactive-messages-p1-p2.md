@@ -25,3 +25,6 @@ deno test --allow-env supabase/functions/tests/interactive-test.ts
 
 ## Deployment note
 The webhook continues to use Meta HMAC signature verification and the existing webhook verify token. Message function continues to require the existing JWT gateway setting. No secrets are changed by this feature.
+
+### Flow template definitions
+The `whatsapp-templates` function validates Flow template creation payloads, including FLOW button text, Flow reference (name, ID, or JSON), navigation screen, and action. It returns HTTP 422 before calling Meta when invalid.
