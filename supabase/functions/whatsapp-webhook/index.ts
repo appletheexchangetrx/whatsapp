@@ -23,11 +23,14 @@ Deno.serve(async req=>{
    const existingRes=await fetch(u+"/rest/v1/whatsapp_webhook_events?event_key=eq."+eventKey+"&select=processing_status",{headers:{"apikey":k,"Authorization":"Bearer "+k}});
    if(!existingRes.ok)throw new Error("Webhook idempotency lookup failed: "+existingRes.status);
    const existing=await existingRes.json();
-   if(existing[0]?.processing_status==="processed")return json({received:true,duplicate:true,event_id:eventKey});
+   const status=existing[0]?.processing_status;
+   if(status==="processed"||status==="processing")return json({received:true,duplicate:true,event_id:eventKey});
    if(existing.length){
-     await db("whatsapp_webhook_events","PATCH",{processing_status:"received",processing_error:null},"?event_key=eq."+eventKey);
+     const claimed=await db("whatsapp_webhook_events","PATCH",{processing_status:"processing",processing_error:null},"?event_key=eq."+eventKey+"&processing_status=eq."+encodeURIComponent(status||"received"),"return=representation");
+     const claimedRows=await claimed.json();
+     if(!claimedRows.length)return json({received:true,duplicate:true,event_id:eventKey});
    } else {
-     const inserted=await db("whatsapp_webhook_events","POST",{event_key:eventKey,waba_id:payload.entry?.[0]?.id||null,event_type:payload.object||"unknown",payload,processing_status:"received"},"","resolution=ignore-duplicates,return=representation");
+     const inserted=await db("whatsapp_webhook_events","POST",{event_key:eventKey,waba_id:payload.entry?.[0]?.id||null,event_type:payload.object||"unknown",payload,processing_status:"processing"},"","resolution=ignore-duplicates,return=representation");
      const rows=await inserted.json();
      if(!rows.length)return json({received:true,duplicate:true,event_id:eventKey});
    }
