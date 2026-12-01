@@ -1258,7 +1258,7 @@
                     "com"
                   ],
                   "path": [
-                    "v15.0",
+                    "{{VERSION}}",
                     "{{WABA_ID}}",
                     "subscribed_apps"
                   ]
@@ -1619,7 +1619,7 @@
                     "com"
                   ],
                   "path": [
-                    "v13.0",
+                    "{{VERSION}}",
                     "{{PHONE_NUMBER_ID}}",
                     "messages"
                   ]
@@ -1802,7 +1802,7 @@
                     "com"
                   ],
                   "path": [
-                    "v14.0",
+                    "{{VERSION}}",
                     "{{PHONE_NUMBER_ID}}",
                     "messages"
                   ]
@@ -3688,7 +3688,7 @@
                     "com"
                   ],
                   "path": [
-                    "v13.0",
+                    "{{VERSION}}",
                     "{{PHONE_NUMBER_ID}}",
                     "messages"
                   ]
@@ -3780,7 +3780,7 @@
                     "com"
                   ],
                   "path": [
-                    "v13.0",
+                    "{{VERSION}}",
                     "{{PHONE_NUMBER_ID}}",
                     "messages"
                   ]
@@ -3872,7 +3872,7 @@
                     "com"
                   ],
                   "path": [
-                    "v13.0",
+                    "{{VERSION}}",
                     "{{PHONE_NUMBER_ID}}",
                     "messages"
                   ]
@@ -3964,7 +3964,7 @@
                     "com"
                   ],
                   "path": [
-                    "v13.0",
+                    "{{VERSION}}",
                     "{{PHONE_NUMBER_ID}}",
                     "messages"
                   ]
@@ -4056,7 +4056,7 @@
                     "com"
                   ],
                   "path": [
-                    "v13.0",
+                    "{{VERSION}}",
                     "{{PHONE_NUMBER_ID}}",
                     "messages"
                   ]
@@ -4148,7 +4148,7 @@
                     "com"
                   ],
                   "path": [
-                    "v13.0",
+                    "{{VERSION}}",
                     "{{PHONE_NUMBER_ID}}",
                     "messages"
                   ]
@@ -4240,7 +4240,7 @@
                     "com"
                   ],
                   "path": [
-                    "v13.0",
+                    "{{VERSION}}",
                     "{{PHONE_NUMBER_ID}}",
                     "messages"
                   ]
@@ -4332,7 +4332,7 @@
                     "com"
                   ],
                   "path": [
-                    "v13.0",
+                    "{{VERSION}}",
                     "{{PHONE_NUMBER_ID}}",
                     "messages"
                   ]
@@ -4424,7 +4424,7 @@
                     "com"
                   ],
                   "path": [
-                    "v13.0",
+                    "{{VERSION}}",
                     "{{PHONE_NUMBER_ID}}",
                     "messages"
                   ]
@@ -4517,7 +4517,7 @@
                     "com"
                   ],
                   "path": [
-                    "v13.0",
+                    "{{VERSION}}",
                     "{{PHONE_NUMBER_ID}}",
                     "messages"
                   ]
@@ -4609,7 +4609,7 @@
                     "com"
                   ],
                   "path": [
-                    "v13.0",
+                    "{{VERSION}}",
                     "{{PHONE_NUMBER_ID}}",
                     "messages"
                   ]
@@ -4902,7 +4902,7 @@
                 },
                 {
                   "key": "facebook-api-version",
-                  "value": "v17.0"
+                  "value": "{{VERSION}}"
                 },
                 {
                   "key": "Strict-Transport-Security",
@@ -5045,7 +5045,7 @@
                 },
                 {
                   "key": "facebook-api-version",
-                  "value": "v17.0"
+                  "value": "{{VERSION}}"
                 },
                 {
                   "key": "Strict-Transport-Security",
@@ -5126,8 +5126,11 @@
             },
             "url": {
               "raw": "{{baseUrl}}/{{VERSION}}/{{PHONE_NUMBER_ID}}/messages",
+              "protocol": "https",
               "host": [
-                "{{baseUrl}}"
+                "graph",
+                "facebook",
+                "com"
               ],
               "path": [
                 "{{VERSION}}",
@@ -5164,8 +5167,11 @@
             },
             "url": {
               "raw": "{{baseUrl}}/{{VERSION}}/{{PHONE_NUMBER_ID}}/messages",
+              "protocol": "https",
               "host": [
-                "{{baseUrl}}"
+                "graph",
+                "facebook",
+                "com"
               ],
               "path": [
                 "{{VERSION}}",
@@ -5202,8 +5208,11 @@
             },
             "url": {
               "raw": "{{baseUrl}}/{{VERSION}}/{{PHONE_NUMBER_ID}}/messages",
+              "protocol": "https",
               "host": [
-                "{{baseUrl}}"
+                "graph",
+                "facebook",
+                "com"
               ],
               "path": [
                 "{{VERSION}}",
@@ -5240,8 +5249,11 @@
             },
             "url": {
               "raw": "{{baseUrl}}/{{VERSION}}/{{PHONE_NUMBER_ID}}/messages",
+              "protocol": "https",
               "host": [
-                "{{baseUrl}}"
+                "graph",
+                "facebook",
+                "com"
               ],
               "path": [
                 "{{VERSION}}",
@@ -7157,6 +7169,21 @@
     {
       "key": "FLOW_NAME",
       "value": ""
+    },
+    {
+      "key": "CATALOG_ID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "PRODUCT_RETAILER_ID_1",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "PRODUCT_RETAILER_ID_2",
+      "value": "",
+      "type": "string"
     }
   ]
 }
