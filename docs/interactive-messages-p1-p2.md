@@ -28,3 +28,6 @@ The webhook continues to use Meta HMAC signature verification and the existing w
 
 ### Flow template definitions
 The `whatsapp-templates` function validates Flow template creation payloads, including FLOW button text, Flow reference (name, ID, or JSON), navigation screen, and action. It returns HTTP 422 before calling Meta when invalid.
+
+### Customer service window
+Non-template outbound messages are sent only when the existing conversation row has an unexpired `customer_service_window_expires_at`. When the window is closed or no inbound conversation is recorded, the function returns HTTP 409 with `CUSTOMER_SERVICE_WINDOW_CLOSED` and directs the caller to an approved template. Template messages remain available outside the window.
