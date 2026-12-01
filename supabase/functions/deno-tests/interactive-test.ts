@@ -1,4 +1,4 @@
-import { validateInteractivePayload } from "../whatsapp-messages/interactive.ts";
+import { validateInteractivePayload, isWithinCustomerServiceWindow } from "../whatsapp-messages/interactive.ts";
 import { normalizeInboundMessage as normalizeInboundWebhookMessage } from "../whatsapp-webhook/interactive.ts";
 function assert(condition: boolean, message: string) { if (!condition) throw new Error(message); }
 function assertEquals(actual: any, expected: any, message: string) { if (JSON.stringify(actual)!==JSON.stringify(expected)) throw new Error(message+": "+JSON.stringify(actual)); }
