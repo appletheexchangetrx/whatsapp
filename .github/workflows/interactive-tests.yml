@@ -27,4 +27,4 @@ jobs:
         with:
           deno-version: v2.x
       - name: Run interactive validation and webhook parser tests
-        run: deno test --allow-env supabase/functions/tests/interactive-test.ts
+        run: deno test --allow-env supabase/functions/tests/interactive-test.ts supabase/functions/tests/flow-template-test.ts
