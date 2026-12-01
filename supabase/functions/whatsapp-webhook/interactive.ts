@@ -14,6 +14,12 @@ export function normalizeInboundMessage(message: any): any {
       out.text_body=i.nfm_reply.body||out.text_body;
     } else if(i.button){out.response_title=i.button.text||null;out.text_body=i.button.text||out.text_body;}
   }
+  if(m.type==="button"&&m.button){
+    out.interactive_type="template_quick_reply";
+    out.response_id=m.button.payload||null;
+    out.response_title=m.button.text||null;
+    out.text_body=m.button.text||out.text_body;
+  }
   if(m.type==="reaction")out.reaction=m.reaction||null;
   if(m.type==="order")out.order=m.order||null;
   return out;
