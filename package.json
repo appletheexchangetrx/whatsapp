@@ -4,8 +4,8 @@
   "private": true,
   "description": "Mobile-first WhatsApp-style static UI",
   "scripts": {
-    "test": "node --test",
-    "check": "node --check tests/app.test.js && node --test"
+    "test": "node --test tests/app.test.js",
+    "check": "node --check tests/app.test.js && node --test tests/app.test.js"
   },
   "engines": {
     "node": ">=20"
