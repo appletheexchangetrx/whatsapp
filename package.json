@@ -1,0 +1,13 @@
+{
+  "name": "appletheexchangetrx-whatsapp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mobile-first WhatsApp-style static UI",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check tests/app.test.js && node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
