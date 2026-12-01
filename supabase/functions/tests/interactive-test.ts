@@ -1,4 +1,4 @@
-import { validateInteractivePayload, normalizeInboundMessage } from "../functions/whatsapp-messages/interactive.ts";
+import { validateInteractivePayload, normalizeInboundMessage } from "../whatsapp-messages/interactive.ts";
 function assert(condition, message) { if (!condition) throw new Error(message); }
 function assertEquals(actual, expected, message) { if (JSON.stringify(actual)!==JSON.stringify(expected)) throw new Error(message+": "+JSON.stringify(actual)); }
 Deno.test("validates reply buttons",()=>{assertEquals(validateInteractivePayload({to:"628123456789",type:"interactive",interactive:{type:"button",body:{text:"Choose"},action:{buttons:[{type:"reply",reply:{id:"yes",title:"Yes"}}]}}}),[],"valid buttons");});
@@ -13,3 +13,6 @@ Deno.test("normalizes button reply webhook",()=>{const n=normalizeInboundMessage
 Deno.test("normalizes list reply webhook",()=>{const n=normalizeInboundMessage({type:"interactive",interactive:{type:"list_reply",list_reply:{id:"sku",title:"Product"}}});assertEquals([n.interactive_type,n.response_id,n.response_title],["list_reply","sku","Product"],"list reply");});
 Deno.test("parses Flow nfm_reply JSON",()=>{const n=normalizeInboundMessage({type:"interactive",interactive:{type:"nfm_reply",nfm_reply:{name:"order_form",response_json:"{\"order_id\":\"A1\"}"}}});assertEquals(n.flow_response_json,{order_id:"A1"},"Flow response");});
 Deno.test("preserves reaction and order payloads",()=>{const r=normalizeInboundMessage({type:"reaction",reaction:{emoji:"👍",message_id:"wamid"}});const o=normalizeInboundMessage({type:"order",order:{catalog_id:"1",product_items:[]}});assert(r.reaction.emoji==="👍","reaction preserved");assert(o.order.catalog_id==="1","order preserved");});
+
+Deno.test("validates template quick reply buttons",()=>{const e=validateInteractivePayload({to:"628123456789",type:"template",template:{name:"hello",language:{code:"en_US"},components:[{type:"button",sub_type:"quick_reply",index:"0",parameters:[{type:"payload",payload:"confirm"}]}]}});assertEquals(e,[],"valid quick reply template");});
+Deno.test("rejects malformed template quick reply button",()=>{const e=validateInteractivePayload({to:"628123456789",type:"template",template:{name:"hello",language:{code:"en_US"},components:[{type:"button",sub_type:"quick_reply",parameters:[{type:"text",text:"wrong"}]}]}});assert(e.some(x=>x.message.includes("quick_reply requires a payload")),"must reject malformed quick reply");});
