@@ -1,4 +1,4 @@
-import { validateInteractivePayload } from "./interactive.ts";
+import { validateInteractivePayload, isWithinCustomerServiceWindow } from "./interactive.ts";
 const cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST,PUT,OPTIONS"};
 const json=(v,s=200)=>new Response(JSON.stringify(v),{status:s,headers:{...cors,"Content-Type":"application/json"}});
 const env=k=>Deno.env.get(k);
@@ -18,6 +18,19 @@ Deno.serve(async req=>{
    if(b.type==="interactive"||b.type==="template"){
      const errors=validateInteractivePayload(b);
      if(errors.length)return json({error:"Invalid WhatsApp interactive/template payload",validation_errors:errors},422);
+   }
+   if(b.type!=="template"){
+     try{
+       const {u,k}=admin();
+       const contactRes=await fetch(u+"/rest/v1/whatsapp_contacts?wa_id=eq."+encodeURIComponent(b.to)+"&select=id&limit=1",{headers:{"apikey":k,"Authorization":"Bearer "+k}});
+       if(!contactRes.ok)throw new Error("Contact lookup failed: "+contactRes.status);
+       const contacts=await contactRes.json(),contactId=contacts?.[0]?.id;
+       if(!contactId)return json({error:"Customer service window is not open; send an approved template message instead",code:"CUSTOMER_SERVICE_WINDOW_CLOSED",required_action:"send_template"},409);
+       const conversationRes=await fetch(u+"/rest/v1/whatsapp_conversations?contact_id=eq."+encodeURIComponent(contactId)+"&phone_number_id=eq."+encodeURIComponent(phone)+"&select=customer_service_window_expires_at&limit=1",{headers:{"apikey":k,"Authorization":"Bearer "+k}});
+       if(!conversationRes.ok)throw new Error("Conversation lookup failed: "+conversationRes.status);
+       const conversations=await conversationRes.json();
+       if(!isWithinCustomerServiceWindow(conversations?.[0]?.customer_service_window_expires_at))return json({error:"Customer service window has expired; send an approved template message instead",code:"CUSTOMER_SERVICE_WINDOW_CLOSED",required_action:"send_template"},409);
+     }catch(e){return json({error:"Unable to verify customer service window",details:String(e)},503);}
    }
  }
  const body=req.method==="PUT"?{messaging_product:"whatsapp",status:"read",message_id:b.message_id}:{...b,messaging_product:"whatsapp"};
