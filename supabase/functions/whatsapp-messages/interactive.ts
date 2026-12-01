@@ -95,7 +95,7 @@ export function validateInteractivePayload(payload: any) {
       if (!Array.isArray(action.sections) || !action.sections.length) add("interactive.action.sections", "must contain at least one section");
       else {
         let total = 0;
-        action.sections.forEach((s, n) => {
+        action.sections.forEach((s: any, n: number) => {
           text(s?.title, 24, `interactive.action.sections[${n}].title`);
           if (!Array.isArray(s?.product_items) || !s.product_items.length) add(`interactive.action.sections[${n}].product_items`, "must contain at least one product");
           else s.product_items.forEach((p: any, k: number) => { total++; text(p?.product_retailer_id, 128, `interactive.action.sections[${n}].product_items[${k}].product_retailer_id`); });
