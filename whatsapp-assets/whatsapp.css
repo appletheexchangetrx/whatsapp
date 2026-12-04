@@ -1,0 +1,36 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f0f2f5;
+  color: #111b21;
+}
+
+.whatsapp-app {
+  width: 100%;
+  max-width: 500px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: #fff;
+}
+
+.whatsapp-header {
+  padding: 16px;
+  background: #075e54;
+  color: #fff;
+}
+
+.whatsapp-header h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.whatsapp-content {
+  padding: 20px 16px;
+}
