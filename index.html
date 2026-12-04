@@ -2,50 +2,79 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#075e54">
-  <meta name="description" content="WhatsApp sederhana">
+  <meta name="description" content="WhatsApp Web sederhana">
   <title>WhatsApp</title>
   <link rel="manifest" href="./whatsapp-manifest.json">
   <link rel="icon" href="./whatsapp-assets/whatsapp-icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./whatsapp-assets/whatsapp.css">
 </head>
 <body>
-  <main class="whatsapp-app">
-    <header class="whatsapp-header">
-      <h1>WhatsApp</h1>
-      <p id="whatsapp-realtime-status" role="status">Menghubungkan realtime…</p>
-    </header>
-    <section class="whatsapp-content" aria-live="polite">
-      <h2>Kirim pesan</h2>
-      <form id="whatsapp-send-form" class="whatsapp-send-form">
-        <label for="whatsapp-recipient">Nomor WhatsApp tujuan</label>
-        <input
-          id="whatsapp-recipient"
-          name="to"
-          type="tel"
-          inputmode="tel"
-          autocomplete="tel"
-          placeholder="628xxxxxxxxxx"
-          required
-        >
-        <label for="whatsapp-message">Pesan</label>
-        <textarea
-          id="whatsapp-message"
-          name="message"
-          rows="3"
-          maxlength="4096"
-          placeholder="Tulis pesan..."
-          required
-        ></textarea>
-        <button id="whatsapp-send-button" type="submit">Kirim pesan</button>
-        <p id="whatsapp-send-status" class="whatsapp-send-status" role="status" aria-live="polite"></p>
-      </form>
+  <main class="wa-app" id="wa-app">
+    <aside class="wa-sidebar" id="wa-sidebar">
+      <header class="wa-topbar">
+        <div class="wa-brand">
+          <span class="wa-brand-icon" aria-hidden="true">◉</span>
+          <h1>WhatsApp</h1>
+        </div>
+        <div class="wa-top-actions">
+          <span class="wa-connection" id="whatsapp-realtime-status" role="status">Menghubungkan…</span>
+          <button class="wa-icon-button wa-new-chat-button" id="wa-new-chat-button" type="button" aria-label="Chat baru" title="Chat baru">＋</button>
+        </div>
+      </header>
 
-      <h2 class="whatsapp-history-title">Pesan terbaru</h2>
-      <p id="whatsapp-status">Memuat koneksi Supabase…</p>
-      <p id="whatsapp-realtime-note" class="whatsapp-note"></p>
-      <ol id="whatsapp-message-list" class="whatsapp-message-list"></ol>
+      <section class="wa-list-panel" aria-label="Daftar chat">
+        <div class="wa-search-wrap">
+          <span aria-hidden="true">⌕</span>
+          <input id="wa-search" type="search" placeholder="Cari atau mulai chat baru" autocomplete="off" aria-label="Cari chat">
+        </div>
+        <form class="wa-new-chat-form" id="wa-new-chat-form" hidden>
+          <input id="wa-new-chat-number" type="tel" inputmode="tel" placeholder="Nomor WhatsApp, contoh 628..." aria-label="Nomor WhatsApp tujuan" required>
+          <button type="submit">Mulai</button>
+        </form>
+        <div class="wa-list-heading">
+          <span>Semua chat</span>
+          <span id="wa-chat-count">0</span>
+        </div>
+        <div class="wa-chat-list" id="wa-chat-list">
+          <div class="wa-empty-list">Memuat percakapan…</div>
+        </div>
+      </section>
+    </aside>
+
+    <section class="wa-conversation" id="wa-conversation" aria-label="Percakapan">
+      <header class="wa-chat-header">
+        <button class="wa-icon-button wa-back-button" id="wa-back-button" type="button" aria-label="Kembali ke daftar chat">‹</button>
+        <div class="wa-avatar" id="wa-chat-avatar">?</div>
+        <div class="wa-chat-heading">
+          <strong id="wa-chat-name">Pilih percakapan</strong>
+          <span id="wa-chat-subtitle">WhatsApp</span>
+        </div>
+        <button class="wa-icon-button" id="wa-chat-menu" type="button" aria-label="Info chat" title="Info chat">⋮</button>
+      </header>
+
+      <div class="wa-chat-background">
+        <div class="wa-chat-empty" id="wa-chat-empty">
+          <div class="wa-empty-logo">◉</div>
+          <h2>WhatsApp Web</h2>
+          <p>Pilih chat untuk mulai mengirim dan menerima pesan.</p>
+          <small>Pesan tersinkron melalui Supabase Realtime.</small>
+        </div>
+        <ol class="wa-message-list" id="whatsapp-message-list" aria-live="polite"></ol>
+      </div>
+
+      <form class="wa-composer" id="whatsapp-send-form">
+        <input id="whatsapp-recipient" type="hidden" name="to">
+        <label class="wa-composer-input">
+          <span class="sr-only">Tulis pesan</span>
+          <textarea id="whatsapp-message" name="message" rows="1" maxlength="4096" placeholder="Ketik pesan" autocomplete="off" disabled required></textarea>
+        </label>
+        <button id="whatsapp-send-button" class="wa-send-button" type="submit" aria-label="Kirim pesan" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.2 21 12 3.4 3.8l.1 6.4 12.1 1.8-12.1 1.8z"/></svg>
+        </button>
+        <p id="whatsapp-send-status" class="sr-only" role="status" aria-live="polite"></p>
+      </form>
     </section>
   </main>
 
