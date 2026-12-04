@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "WhatsApp",
+  "short_name": "WhatsApp",
+  "description": "WhatsApp sederhana",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#075e54",
+  "icons": [
+    {
+      "src": "./whatsapp-assets/whatsapp-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
