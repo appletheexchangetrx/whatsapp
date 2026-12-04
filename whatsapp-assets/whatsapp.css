@@ -31,6 +31,48 @@ body {
   font-weight: 600;
 }
 
+#whatsapp-realtime-status {
+  margin: 8px 0 0;
+  font-size: 12px;
+  opacity: .9;
+}
+
 .whatsapp-content {
   padding: 20px 16px;
+}
+
+.whatsapp-content h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.whatsapp-note {
+  color: #667781;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.whatsapp-message-list {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.whatsapp-message {
+  padding: 12px;
+  border-radius: 8px;
+  background: #f0f2f5;
+  overflow-wrap: anywhere;
+}
+
+.whatsapp-message p {
+  margin: 0 0 6px;
+  white-space: pre-wrap;
+}
+
+.whatsapp-message small {
+  color: #667781;
+  font-size: 11px;
 }
