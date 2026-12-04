@@ -1,15 +1,12 @@
-/* Isi dengan URL project dan publishable/anon key Supabase. */
-const whatsappSupabaseUrl = "https://YOUR_PROJECT.supabase.co";
-const whatsappSupabaseKey = "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
+/* Supabase client configuration for WhatsApp PWA. */
+/* Publishable key is intended for browser use; never put service_role/secret keys here. */
+const whatsappSupabaseUrl = "https://axednjikcambzbkxyqpp.supabase.co";
+const whatsappSupabaseKey = "sb_publishable_Vysddy5_b0uZ3iKgnkDTIw_X5O1pBEd";
 
-window.whatsappSupabase = null;
-
-if (
-  window.supabase &&
-  whatsappSupabaseUrl.startsWith("https://") &&
-  !whatsappSupabaseUrl.includes("YOUR_PROJECT") &&
-  whatsappSupabaseKey !== "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY"
-) {
+if (!window.supabase || typeof window.supabase.createClient !== "function") {
+  console.error("[WhatsApp] Supabase JS SDK is not loaded.");
+  window.whatsappSupabase = null;
+} else {
   window.whatsappSupabase = window.supabase.createClient(
     whatsappSupabaseUrl,
     whatsappSupabaseKey
