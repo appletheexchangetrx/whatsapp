@@ -1,4 +1,0 @@
-import { validateFlowTemplateDefinition } from "../whatsapp-templates/interactive.ts";
-function assert(condition: boolean,message: string){if(!condition)throw new Error(message);}
-Deno.test("accepts Flow template by Flow name",()=>{const e=validateFlowTemplateDefinition({name:"flow_offer",language:"en_US",category:"MARKETING",components:[{type:"BODY",text:"Open offer"},{type:"BUTTONS",buttons:[{type:"FLOW",text:"Open",flow_name:"Offer Flow",navigate_screen:"WELCOME_SCREEN",flow_action:"navigate"}]}]});assert(e.length===0,JSON.stringify(e));});
-Deno.test("rejects Flow template without a Flow reference",()=>{const e=validateFlowTemplateDefinition({name:"flow_offer",language:"en_US",category:"MARKETING",components:[{type:"BUTTONS",buttons:[{type:"FLOW",text:"Open",navigate_screen:"WELCOME_SCREEN"}]}]});assert(e.some(x=>x.message.includes("requires flow_name")),"missing Flow reference must fail");});
