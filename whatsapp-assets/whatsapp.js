@@ -321,7 +321,7 @@ sendForm.addEventListener("submit", async (event) => {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "apikey": window.whatsappSupabaseKey,
+        "apikey": whatsappSupabaseKey,
         "Authorization": "Bearer " + session.access_token
       },
       body: JSON.stringify({ to, message })
