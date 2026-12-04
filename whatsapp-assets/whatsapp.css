@@ -46,6 +46,64 @@ body {
   font-size: 16px;
 }
 
+.whatsapp-send-form {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.whatsapp-send-form label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.whatsapp-send-form input,
+.whatsapp-send-form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #d1d7db;
+  border-radius: 8px;
+  background: #fff;
+  color: #111b21;
+  font: inherit;
+  font-size: 16px;
+}
+
+.whatsapp-send-form textarea {
+  resize: vertical;
+}
+
+.whatsapp-send-form button {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #075e54;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.whatsapp-send-form button:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+.whatsapp-send-status {
+  min-height: 18px;
+  margin: 0;
+  color: #52636b;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.whatsapp-content .whatsapp-history-title {
+  margin-top: 0;
+}
+
 .whatsapp-note {
   color: #667781;
   font-size: 12px;
