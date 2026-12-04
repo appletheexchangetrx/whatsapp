@@ -2,6 +2,14 @@ const whatsappStatus = document.getElementById("whatsapp-status");
 const whatsappRealtimeStatus = document.getElementById("whatsapp-realtime-status");
 const whatsappRealtimeNote = document.getElementById("whatsapp-realtime-note");
 const whatsappMessageList = document.getElementById("whatsapp-message-list");
+const whatsappSendForm = document.getElementById("whatsapp-send-form");
+const whatsappRecipient = document.getElementById("whatsapp-recipient");
+const whatsappMessage = document.getElementById("whatsapp-message");
+const whatsappSendButton = document.getElementById("whatsapp-send-button");
+const whatsappSendStatus = document.getElementById("whatsapp-send-status");
+
+const WHATSAPP_SEND_ENDPOINT =
+  "https://axednjikcambzbkxyqpp.supabase.co/functions/v1/whatsapp-send-messages";
 
 function whatsappRenderMessage(message) {
   if (!message || !whatsappMessageList) return;
@@ -18,6 +26,49 @@ function whatsappRenderMessage(message) {
 
   item.append(body, meta);
   whatsappMessageList.prepend(item);
+}
+
+if (whatsappSendForm) {
+  whatsappSendForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const to = whatsappRecipient.value.trim();
+    const message = whatsappMessage.value.trim();
+
+    if (!to || !message) {
+      whatsappSendStatus.textContent = "Nomor tujuan dan pesan wajib diisi.";
+      return;
+    }
+
+    whatsappSendButton.disabled = true;
+    whatsappSendButton.textContent = "Mengirim…";
+    whatsappSendStatus.textContent = "Mengirim melalui WhatsApp Edge Function…";
+
+    try {
+      const response = await fetch(WHATSAPP_SEND_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ to, message })
+      });
+
+      const result = await response.json().catch(() => ({}));
+
+      if (!response.ok || result.success !== true) {
+        throw new Error(result.error || result.message || "Pengiriman gagal (HTTP " + response.status + ").");
+      }
+
+      whatsappMessage.value = "";
+      whatsappSendStatus.textContent =
+        "Pesan diterima Meta. ID: " + (result.message_id || "tersedia") +
+        (result.saved === false ? " · Peringatan: pesan belum tersimpan di database." : "");
+    } catch (error) {
+      whatsappSendStatus.textContent =
+        "Gagal mengirim: " + (error?.message || "Periksa koneksi dan konfigurasi Edge Function.");
+    } finally {
+      whatsappSendButton.disabled = false;
+      whatsappSendButton.textContent = "Kirim pesan";
+    }
+  });
 }
 
 if (!window.whatsappSupabase) {
