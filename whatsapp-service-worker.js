@@ -1,4 +1,4 @@
-const whatsappCacheName = "whatsapp-pwa-v1";
+const whatsappCacheName = "whatsapp-pwa-v2";
 const whatsappAppFiles = [
   "./",
   "./index.html",
