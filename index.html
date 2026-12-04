@@ -17,7 +17,32 @@
       <p id="whatsapp-realtime-status" role="status">Menghubungkan realtime…</p>
     </header>
     <section class="whatsapp-content" aria-live="polite">
-      <h2>Pesan terbaru</h2>
+      <h2>Kirim pesan</h2>
+      <form id="whatsapp-send-form" class="whatsapp-send-form">
+        <label for="whatsapp-recipient">Nomor WhatsApp tujuan</label>
+        <input
+          id="whatsapp-recipient"
+          name="to"
+          type="tel"
+          inputmode="tel"
+          autocomplete="tel"
+          placeholder="628xxxxxxxxxx"
+          required
+        >
+        <label for="whatsapp-message">Pesan</label>
+        <textarea
+          id="whatsapp-message"
+          name="message"
+          rows="3"
+          maxlength="4096"
+          placeholder="Tulis pesan..."
+          required
+        ></textarea>
+        <button id="whatsapp-send-button" type="submit">Kirim pesan</button>
+        <p id="whatsapp-send-status" class="whatsapp-send-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <h2 class="whatsapp-history-title">Pesan terbaru</h2>
       <p id="whatsapp-status">Memuat koneksi Supabase…</p>
       <p id="whatsapp-realtime-note" class="whatsapp-note"></p>
       <ol id="whatsapp-message-list" class="whatsapp-message-list"></ol>
